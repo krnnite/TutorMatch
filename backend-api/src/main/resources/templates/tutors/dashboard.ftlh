@@ -33,7 +33,7 @@
                     <#list courses as course>
                         <#assign desc = (course.courseDescription)!"" />
                         <#assign snippet = (desc?length > 100)?then(desc?substring(0, 100) + "...", desc) />
-                        <a href="/tutors/courses/${course.id}" class="course-square course-card-square">
+                        <a href="/tutors/courses/${course.id?c}" class="course-square course-card-square">
                             <div class="course-card-title">${(course.courseName)!''}</div>
                             <p class="course-card-excerpt">${snippet}</p>
                         </a>
