@@ -1,4 +1,5 @@
 package knitedev.TutorMatch.controller;
+import java.io.IOException;
 import java.net.URI;
 import java.util.List;
 
@@ -25,13 +26,13 @@ public class TutorController {
     }
 
     @PostMapping 
-    public ResponseEntity<TutorResponse> register(@Valid @RequestBody TutorRegistrationRequest request) {
+    public ResponseEntity<TutorResponse> register(@Valid @RequestBody TutorRegistrationRequest request) throws IOException {
         TutorResponse tutor = tutorService.register(request);
         return ResponseEntity.created(URI.create("api/tutors/" + tutor.id())).body(tutor);
     }
 
     @PutMapping("/{tutorId}")
-    public TutorResponse updateProfile(@PathVariable long tutorId, @Valid @RequestBody TutorUpdateRequest request) {
+    public TutorResponse updateProfile(@PathVariable long tutorId, @Valid @RequestBody TutorUpdateRequest request) throws IOException {
         return tutorService.updateProfile(tutorId, request);
     }
 

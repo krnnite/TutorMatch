@@ -11,8 +11,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import java.io.IOException;
 
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ResponseBody;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import knitedev.TutorMatch.dto.CourseRegistrationRequest;
