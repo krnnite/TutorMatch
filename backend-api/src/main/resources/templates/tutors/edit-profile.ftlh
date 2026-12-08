@@ -4,7 +4,7 @@
 <main class="container flex-grow-1 tm-create-account-form py-5">
     <div class="editProfileBox">
         <h1 class="mb-4">Edit Profile</h1>
-        <form action="/tutors/edit-profile" method="post">
+        <form action="/tutors/edit-profile" method="post" enctype="multipart/form-data">
             <div class="inputBoxes">
                 <div class="inputGroup mb-3">
                     <label for="editName" class="form-label">Name</label>
@@ -16,7 +16,16 @@
                            placeholder="Enter your first and last name"
                            required>
                 </div>
-
+                <div class="inputGroup mb-3">
+                    <label for="profileImage" class="form-label">
+                        Replace Profile Image
+                    </label>
+                    <input type="file"
+                        id="profileImage"
+                        name="profileImage"
+                        class="form-control"
+                        accept=".jpg,.jpeg,.png,.webp">
+                </div>
                 <div class="inputGroup mb-3">
                     <label for="editUsername" class="form-label">Username</label>
                     <input type="text"
@@ -27,7 +36,6 @@
                            placeholder="Enter your Username"
                            required>
                 </div>
-
                 <#assign currentLevel = (tutor.educationLevel)!"" />
                 <div class="inputGroup mb-3">
                     <label for="editEducationLevel" class="form-label">Education Level</label>

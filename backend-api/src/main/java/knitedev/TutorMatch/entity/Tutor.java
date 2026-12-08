@@ -51,6 +51,31 @@ public class Tutor {
     @Column(length = 1000, nullable = false)
     private String biography;
 
+    @Lob
+    @NotNull
+    @Column(nullable = false)
+    private byte[] profileImage;
+
+    @NotBlank
+    @Column(nullable = false)
+    private String profileImageType;
+
+    public String getProfileImageType() {
+        return profileImageType;
+    }
+
+    public void setProfileImageType(String profileImageType) {
+        this.profileImageType = profileImageType;
+    }
+
+     public byte[] getProfileImage() {
+        return profileImage;
+    }
+
+    public void setProfileImage(byte[] profileImage) {
+        this.profileImage = profileImage;
+    }
+
     public Tutor() {
     }
 

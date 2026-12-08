@@ -4,7 +4,7 @@
         <main class="container flex-grow-1 tm-create-account-form py-5">
             <div class="editProfileBox">
                 <h1 class="mb-4">Create Account</h1>
-                <form action="/tutors/create-profile" method="post">
+                <form action="/tutors/create-profile" method="post" enctype="multipart/form-data">
                     <div class="inputBoxes">
                         <div class="inputGroup mb-3">
                             <label for="editName" class="form-label">Name</label>
@@ -17,6 +17,18 @@
                         <div class="inputGroup mb-4">
                             <label for="editPassword" class="form-label">Password</label>
                             <input type="password" id="editPassword" name="password" class="editCourses form-control" placeholder="Enter your Password" required>
+                        </div>
+                        <div class="inputGroup mb-3">
+                            <label for="profileImage" class="form-label">
+                                Profile Image
+                            </label>
+
+                            <input type="file"
+                                id="profileImage"
+                                name="profileImage"
+                                class="form-control"
+                                accept=".jpg,.jpeg,.png,.webp"
+                                required>
                         </div>
                         <div class="inputGroup mb-3">
                             <label for="editEducationLevel" class="form-label">Education Level</label>
