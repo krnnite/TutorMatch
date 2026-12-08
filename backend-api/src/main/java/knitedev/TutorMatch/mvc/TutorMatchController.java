@@ -1,10 +1,16 @@
 package knitedev.TutorMatch.mvc;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import java.io.IOException;
+
+import org.springframework.http.MediaType;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import knitedev.TutorMatch.dto.CourseRegistrationRequest;
@@ -119,7 +125,7 @@ public class TutorMatchController {
     }
 
     @PostMapping("/tutors/create-profile")
-    public String createTutor(@Valid TutorRegistrationRequest request, HttpSession session) {
+    public String createTutor(@Valid TutorRegistrationRequest request, HttpSession session) throws IOException {
         TutorResponse tutor = tutorProfileService.register(request);
         setSession(session, tutor.id(), "tutor", tutor.name());
         return "redirect:/tutors/dashboard";
@@ -143,7 +149,7 @@ public class TutorMatchController {
     }
 
     @PostMapping("/tutors/edit-profile")
-    public String editTutor(@Valid TutorUpdateRequest request, HttpSession session) {
+    public String editTutor(@Valid TutorUpdateRequest request, HttpSession session) throws IOException {
         Long userId = (Long) session.getAttribute("userId");
         String userRole = (String) session.getAttribute("userRole");
 
@@ -169,5 +175,12 @@ public class TutorMatchController {
         session.setAttribute("userId", id);
         session.setAttribute("userRole", role);
         session.setAttribute("userName", name);
+    }
+
+    @GetMapping("/tutors/{id}/image")
+    @ResponseBody
+    public ResponseEntity<byte[]> tutorImage(@PathVariable long id) {
+        Tutor tutor = tutorProfileService.findTutor(id);
+        return ResponseEntity.ok().contentType(MediaType.parseMediaType(tutor.getProfileImageType())).body(tutor.getProfileImage());
     }
 }

@@ -5,7 +5,10 @@
     <div class="profile-layout">
         <!-- Tutor Profile Sidebar -->
         <aside class="profile-sidebar">
-            <div class="profile-picture">Profile Picture</div>
+            <div style="width:150px; height:150px; border-radius:50%; overflow:hidden; margin:0 auto 20px auto;">
+                <img src="/tutors/${tutor.id}/image" alt="${tutor.name}" width="150" height="150"
+                    style="width:150px; height:150px; object-fit:cover; border-radius:50%; display:block;">
+            </div>
             <div class="profile-information">
                 <h1>${(tutor.name)!'User Name'}</h1>
                 <div class="profile-item">
@@ -33,7 +36,7 @@
                     <#list courses as course>
                         <#assign desc = (course.courseDescription)!"" />
                         <#assign snippet = (desc?length > 100)?then(desc?substring(0, 100) + "...", desc) />
-                        <a href="/tutors/courses/${course.id}" class="course-square course-card-square">
+                        <a href="/tutors/courses/${course.id?c}" class="course-square course-card-square">
                             <div class="course-card-title">${(course.courseName)!''}</div>
                             <p class="course-card-excerpt">${snippet}</p>
                         </a>
