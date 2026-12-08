@@ -40,57 +40,16 @@
 ## 2. Functional Requirements (User Stories)
 Write each story as: **As a `<role>`, I want `<capability>`, so that `<benefit>`.** Each story includes at least one **Given/When/Then** scenario.
 
-### 2.1 Customer Stories
-- **US‑1 — Making a Student Profile**  
-  _Story:_ As a customer, I want to be able to make a profile so that providers can see my information.  
-  _Acceptance:_
-  ```gherkin
-  Scenario: Making a Student Profile
-    Given I am logged in as a Student
-    When  I click on "my profile" and select edit
-    Then  I can update information tied to my account
-  ```
-
-- **US‑2 — Writing Reviews**  
-  _Story:_ As a customer, I want to leave reviews on services so tutors can get feedback.  
-  _Acceptance:_
-  ```gherkin
-  Scenario: Student writing reviews on services
-    Given Logged in as a Student
-    When  Going to a enrolled tutors page there will be a text box for reviews
-    Then  The tutor will recieve my feedback I left.
-  ```
-
-- **US‑3 — Viewing Potential Tutors**  
-  _Story:_ As a customer, I want to browse a list of available tutors  
-  _Acceptance:_
-  ```gherkin
-  Scenario: Browsing avaliable tutors
-    Given When logged in as a Student
-    When  On the student homepage
-    Then  A list of avalible tutors will be shown with a search bar.
-  ```
-
-- **US‑4 — Viewing Current Tutors**  
-  _Story:_ As a customer, I want to register for courses so that I can learn from a tutor 
-  _Acceptance:_
-  ```gherkin
-  Scenario: Registering for a course
-    Given When logged in as a Student
-    When  Going to the student dashboard/courses page
-    Then  There will be a list of courses that I can register myself for.
-  ```
-
 ### 2.2 Provider Stories
 - **US-5 — Making a Tutor Profile**  
   _Story:_ As a provider, I want to make a profile so that students can see my experience and qualifications 
   _Acceptance:_
   ```gherkin
   Scenario: Making a Tutor Profile
-    Given I am logged in as a tutor
-    When  I click on the 'my profile' button and select 'edit'
-    Then  I can update my profile
-    And   Users will see the reflected changes
+    Given I am on the tutor login page
+    When  I click 'register'
+    Then  I can enter profile details
+    And   Create a profile and log in
   ```
 
 - **US-6 — Reviews - Provider View**  
@@ -99,18 +58,18 @@ Write each story as: **As a `<role>`, I want `<capability>`, so that `<benefit>`
   ```gherkin
   Scenario: Viewing reviews as a provider
     Given I am logged in as a tutor
-    When  a student writes a review on my profile
-    Then  I should be able to view reviews on my dashboard
+    When  a student writes a review on my course
+    Then  I should be able to view reviews on my dashboard by clicking on the course
   ```
 
-- **US-7 — View Current Students**  
-  _Story:_ As a provider, I want to be able to view the students I'm tutoring so I can keep track of them and tailor their learning
+- **US-7 — Update Tutor Profile**  
+  _Story:_ As a provider, I want to be able to update my profile so that I can keep my information up-to-date
   _Acceptance:_
   ```gherkin
-  Scenario: Viewing Current Students
+  Scenario: Update current profile
     Given I am logged in as a tutor
     When  I navigate to my tutor dashboard
-    Then  I should be able to view all the students that I have to tutor
+    Then  I should be able to update my profile
   ```
 
 - **US-8 — Create Course**  
@@ -121,27 +80,6 @@ Write each story as: **As a `<role>`, I want `<capability>`, so that `<benefit>`
     Given I am logged in as a tutor
     When  I click on create course from my dashboard
     Then  I should be able to create a course that students can see
-  ```
-
-### 2.3 SysAdmin Stories
-- **US‑30 — <short title>**  
-  _Story:_ As a sysadmin, I want … so that …  
-  _Acceptance:_
-  ```gherkin
-  Scenario: <happy path>
-    Given <preconditions>
-    When  <action>
-    Then  <observable outcome>
-  ```
-
-- **US‑31 — <short title>**  
-  _Story:_ As a sysadmin, I want … so that …  
-  _Acceptance:_
-  ```gherkin
-  Scenario: <happy path>
-    Given <preconditions>
-    When  <action>
-    Then  <observable outcome>
   ```
 
 ---
